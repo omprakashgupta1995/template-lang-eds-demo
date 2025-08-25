@@ -1,4 +1,5 @@
-import { createApp, ref } from 'vue';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 import {
   buildBlock,
   loadHeader,
@@ -13,10 +14,6 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
-
-console.log(createApp);
-
-// import registerServiceWorker from "./serviceworker/serviceWorkerRegistration.js";
 
 /**
  * Builds hero block and prepends to main in a new section.
@@ -132,20 +129,16 @@ async function loadPage() {
 }
 
 /**
- * Create the vue block !!
+ * Create a React block component
  */
-export function createVueBlock(
-  templateString,
-  templateBlock = {},
-  blockwrapper = document.createElement('div'),
+export function createReactBlock(
+  reactComponent,
+  props = {},
+  blockWrapper = document.createElement('div'),
 ) {
-  createApp({
-    setup() {
-      const data = ref(templateBlock);
-      return { data };
-    },
-    template: templateString,
-  }).mount(blockwrapper);
+  const root = ReactDOM.createRoot(blockWrapper);
+  root.render(React.createElement(reactComponent, props));
+  return root;
 }
 
 loadPage();

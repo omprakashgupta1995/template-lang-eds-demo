@@ -1,8 +1,6 @@
-import { createApp } from 'vue';
-import SiteHero from './SiteHero.vue';
-import { createVueBlock } from '../../scripts/scripts.js';
-
-const templateUrl = 'blocks/sitehero/template.html';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import SiteHero from './SiteHero.jsx';
 
 function extractBlockInformation(block) {
   const blockInfo = {
@@ -40,15 +38,16 @@ function extractBlockInformation(block) {
     .textContent.trim();
   return blockInfo;
 }
+
 export default function decorate(block) {
   const blockData = extractBlockInformation(block);
-
+  console.log('Block Data:', blockData);
+  
   const heroSection = document.createElement('section');
   heroSection.className = 'hero';
 
-  createApp(SiteHero, {
-    data: blockData,
-  }).mount(heroSection);
+  const root = ReactDOM.createRoot(heroSection);
+  root.render(<SiteHero data={blockData} />);
 
   block.textContent = '';
   block.append(heroSection);

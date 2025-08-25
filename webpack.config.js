@@ -1,12 +1,9 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const FileManagerPlugin = require('filemanager-webpack-plugin');
-const { VueLoaderPlugin } = require('vue-loader');
-const webpack = require('webpack');
-const { defineConfig } = require('@vue/cli-service');
 const { InjectManifest } = require('workbox-webpack-plugin');
 
-module.exports = defineConfig({
+module.exports = {
   mode: 'production',
   context: __dirname,
   entry: [
@@ -22,16 +19,15 @@ module.exports = defineConfig({
   module: {
     rules: [
       {
-        test: /\.js$/,
+        test: /\.(js|jsx)$/,
         include: path.resolve(__dirname, 'blocks'),
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env'],
+            presets: ['@babel/preset-env', '@babel/preset-react'],
             plugins: [
               '@babel/plugin-syntax-dynamic-import',
-              '@vue/babel-plugin-jsx',
             ],
           },
         },
@@ -39,10 +35,6 @@ module.exports = defineConfig({
       {
         test: /\.css$/i,
         use: ['style-loader', 'css-loader'],
-      },
-      {
-        test: /\.vue$/,
-        loader: 'vue-loader',
       },
     ],
   },
@@ -68,13 +60,8 @@ module.exports = defineConfig({
               destination: path.resolve(__dirname, 'build', 'favicon.ico'),
             },
           ],
-          // delete: [path.resolve(__dirname, 'build', 'head.html')],
         },
       },
-    }),
-    new VueLoaderPlugin(),
-    new webpack.DefinePlugin({
-      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
     }),
     new InjectManifest({
       swSrc: './scripts/serviceworker/src-sw.js',
@@ -84,7 +71,7 @@ module.exports = defineConfig({
   resolve: {
     alias: {
       '@blocks': path.resolve(__dirname, 'blocks'),
-      vue: 'vue/dist/vue.esm-bundler.js',
     },
+    extensions: ['.js', '.jsx'],
   },
-});
+};
